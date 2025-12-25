@@ -4,6 +4,9 @@ import (
 	"net/http"
 
 	"stocky/config"
+	"stocky/db"
+	"stocky/handlers"
+	"stocky/services"
 
 	"github.com/gin-gonic/gin"
 	log "github.com/sirupsen/logrus"
@@ -12,6 +15,8 @@ import (
 func main() {
 	config.Load()
 	config.InitLogger()
+
+	db.InitPostgres()
 
 	log.Info("starting stocky api server")
 
@@ -24,6 +29,9 @@ func main() {
 			"env":    config.AppConfig.AppEnv,
 		})
 	})
+
+	rewardService := &services.RewardService{}
+	router.POST("/reward", handlers.RewardHandler(rewardService))
 
 	addr := ":" + config.AppConfig.AppPort
 	if err := router.Run(addr); err != nil {
