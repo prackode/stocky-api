@@ -33,12 +33,15 @@ func (s *RewardService) RewardUser(
 		return err
 	}
 
-	// ---- random pricing logic ----
-	pricePerUnit := 1000.0
-	brokerage := pricePerUnit * quantity * 0.002
-	tax := pricePerUnit * quantity * 0.001
-	totalCost := pricePerUnit*quantity + brokerage + tax
-	// ------------------------------
+	pricePerUnit, err := db.FetchStockPrice(ctx, tx, symbol)
+	if err != nil {
+		return err
+	}
+
+	base := quantity * pricePerUnit
+	brokerage := base * 0.002
+	tax := base * 0.001
+	totalCost := base + brokerage + tax
 
 	if err := db.UpsertPortfolio(ctx, tx, userID, symbol, quantity); err != nil {
 		return err
