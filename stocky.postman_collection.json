@@ -1,0 +1,112 @@
+{
+    "info": {
+        "name": "Stocky API",
+        "_postman_id": "d8b7b3f4-6a2c-4d4e-9d3b-8a2b2f4e9c01",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Reward User",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Idempotency-Key",
+                        "value": "reward-demo-1"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"user_id\": \"11111111-1111-1111-1111-111111111111\",\n  \"stock_symbol\": \"TCS\",\n  \"quantity\": 2\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/reward",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "reward"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Today's Stocks",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:8080/today-stocks/11111111-1111-1111-1111-111111111111",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "today-stocks",
+                        "11111111-1111-1111-1111-111111111111"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Historical INR",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:8080/historical-inr/11111111-1111-1111-1111-111111111111",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "historical-inr",
+                        "11111111-1111-1111-1111-111111111111"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Stats",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:8080/stats/11111111-1111-1111-1111-111111111111",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "stats",
+                        "11111111-1111-1111-1111-111111111111"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Portfolio",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:8080/portfolio/11111111-1111-1111-1111-111111111111",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8080",
+                    "path": [
+                        "portfolio",
+                        "11111111-1111-1111-1111-111111111111"
+                    ]
+                }
+            }
+        }
+    ]
+}
